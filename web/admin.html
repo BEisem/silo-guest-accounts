@@ -255,7 +255,10 @@ a.back:hover { border-color: var(--accent); }
   }
   document.getElementById("back").href = backTarget();
 
-  const API = "../api/admin/";
+  // The page is served at <installation>/admin; the API sits beside it at
+  // <installation>/api/admin/. Built from the page path so it works whether
+  // or not a trailing slash is present.
+  const API = location.pathname.replace(/\/admin\/?$/, "") + "/api/admin/";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

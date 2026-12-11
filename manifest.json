@@ -1,6 +1,6 @@
 {
   "plugin_id": "beisem.guest-accounts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "checksum": "__CHECKSUM__",
   "silo_api_version": "v1",
   "category": "Administration",
@@ -32,7 +32,7 @@
     {
       "id": "admin-page",
       "method": "GET",
-      "path": "/admin/",
+      "path": "/admin",
       "access": "admin",
       "navigable": true,
       "navigation_label": "Guest accounts",
